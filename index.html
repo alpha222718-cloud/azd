@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REDZONE — Casino démo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="crown">♛</span><b>RED<span>ZONE</span></b></div>
+    <nav id="nav">
+      <button class="nav active" data-page="Casino"><span>⚄</span>Casino</button>
+      <button class="nav" data-page="Crash"><span>🚀</span>Crash</button>
+      <button class="nav" data-page="Mines"><span>◆</span>Mines</button>
+      <button class="nav" data-page="Dice"><span>⚄</span>Dice</button>
+      <button class="nav" data-page="Roulette"><span>◎</span>Roulette</button>
+      <button class="nav" data-page="Cases"><span>▣</span>Cases</button>
+      <button class="nav" data-page="Slots"><span>777</span>Slots</button>
+      <button class="nav" data-page="Coinflip"><span>⇄</span>Coinflip</button>
+    </nav>
+    <div class="nav-sep"></div>
+    <button class="nav" data-page="Rewards"><span>🎁</span>Rewards</button>
+    <button class="nav" data-page="Affiliates"><span>♧</span>Affiliates</button>
+    <button class="nav" data-page="Leaderboard"><span>🏆</span>Leaderboard</button>
+    <div class="community">
+      <div class="big-crown">♛</div><b>Rejoins la communauté</b>
+      <small>REDZONE — MODE DÉMO</small>
+      <button class="red-button" id="communityBtn">Communauté</button>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="mobile-brand">♛ REDZONE</div>
+    <div class="balance"><span class="coin">R</span><strong id="balance">10 000.00</strong><span>CR</span><span class="chevron">⌄</span></div>
+    <button class="red-button wallet" id="walletBtn">▣ <span>Portefeuille</span></button>
+    <div class="top-right"><span class="gift">♔</span><span class="divider"></span><div class="avatar">K</div><b>Invité</b><span>⌄</span></div>
+  </header>
+
+  <main class="main">
+    <section class="content">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="hero-title"><span>RED</span>ZONE<br>CASINO</div>
+          <p>Jouez. Découvrez. Amusez-vous.</p>
+          <button class="red-button" data-page="Crash">▶ Commencer à jouer</button>
+        </div>
+        <div class="hero-art"><div class="lightning"></div><div class="die die-one">⚄</div><div class="die die-two">⚄</div></div>
+        <div class="dots"><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="game-grid">
+        <button class="game-card crash" data-page="Crash"><div class="art">🚀</div><b>CRASH</b><small>Découvrez le multiplicateur</small><span class="arrow">→</span></button>
+        <button class="game-card mines" data-page="Mines"><div class="art">◆</div><b>MINES</b><small>Trouvez les cases bonus</small><span class="arrow">→</span></button>
+        <button class="game-card dice" data-page="Dice"><div class="art">⚄</div><b>DICE</b><small>Lancez le dé virtuel</small><span class="arrow">→</span></button>
+        <button class="game-card roulette" data-page="Roulette"><div class="art">◎</div><b>ROULETTE</b><small>Faites tourner la roue</small><span class="arrow">→</span></button>
+      </div>
+
+      <div class="lower-grid">
+        <section class="panel popular">
+          <div class="panel-head"><h3><span class="crown-small">♛</span> Jeux populaires</h3><button class="text-btn" data-page="Casino">Voir tout →</button></div>
+          <div class="mini-grid">
+            <button data-page="Slots"><span class="mini-art">🎰</span><b>SLOTS</b></button>
+            <button data-page="Cases"><span class="mini-art">🎁</span><b>CASES</b></button>
+            <button data-page="Coinflip"><span class="mini-art">🪙</span><b>COINFLIP</b></button>
+            <button data-page="Mines"><span class="mini-art">💎</span><b>MINES</b></button>
+          </div>
+        </section>
+        <section class="panel wins">
+          <div class="panel-head"><h3>🏆 Activité de démo</h3><span class="demo-tag">EXEMPLES</span></div>
+          <div class="win-row"><span class="avatar small">A</span><div><b>Alex_Demo</b><small>Crash · partie de démonstration</small></div><strong>+120 CR</strong></div>
+          <div class="win-row"><span class="avatar small pink">M</span><div><b>Mael_Demo</b><small>Mines · partie de démonstration</small></div><strong>+75 CR</strong></div>
+          <div class="win-row"><span class="avatar small gray">F</span><div><b>Fryze_Demo</b><small>Dice · partie de démonstration</small></div><strong>+40 CR</strong></div>
+        </section>
+      </div>
+      <section class="page-panel panel hidden" id="gamePanel">
+        <div class="panel-head"><h2 id="gameTitle">Crash</h2><span class="demo-tag">CRÉDITS SANS VALEUR RÉELLE</span></div>
+        <p id="gameDescription">Jeu de démonstration. Aucun dépôt ni retrait réel.</p>
+        <div class="play-area">
+          <div class="play-visual" id="playVisual">🚀</div>
+          <div class="play-controls">
+            <label>Mise virtuelle <input id="bet" type="number" min="1" max="1000" value="100"></label>
+            <button class="red-button" id="playBtn">Jouer en démo</button>
+            <p id="result">Choisis une mise et lance une partie.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <aside class="rightcol">
+      <section class="chat panel">
+        <div class="chat-tabs"><button class="selected">Chat</button><button>Activité</button></div>
+        <div class="chat-messages" id="messages">
+          <div class="message"><span class="avatar">Z</span><div><b>Zynox</b><p>gg belle partie 🔥</p></div></div>
+          <div class="message"><span class="avatar pink">4</span><div><b>Z4KO</b><p>lets go</p></div></div>
+          <div class="message"><span class="avatar blue">N</span><div><b>NexusFR</b><p>on relance une partie ?</p></div></div>
+          <div class="message"><span class="avatar gray">K</span><div><b>Kaito</b><p>le design est propre</p></div></div>
+          <div class="message"><span class="avatar orange">V</span><div><b>Vortex</b><p>gg !</p></div></div>
+          <div class="message"><span class="avatar green">L</span><div><b>Lukaas</b><p>bien joué 🔥</p></div></div>
+        </div>
+        <form class="chat-input" id="chatForm"><input id="chatText" placeholder="Écrivez un message…" maxlength="160"><button class="red-button">➤</button></form>
+        <small class="chat-note">Chat de démonstration — messages locaux uniquement.</small>
+      </section>
+      <section class="reward panel"><div class="bolt">ϟ</div><div><b>Découvrez les jeux</b><p>Explorez les modes de démonstration et amusez-vous.</p><button class="red-button" data-page="Rewards">En savoir plus →</button></div></section>
+    </aside>
+    <footer class="footer"><button data-page="Leaderboard">▥ Classement</button><button data-page="History">◴ Historique</button><button data-page="Settings">⚙ Paramètres</button><button data-page="Help">ⓘ Aide</button><span class="online"><i></i> Démo hors ligne</span></footer>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
