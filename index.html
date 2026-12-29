@@ -1,111 +1,327 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>REDZONE — Casino démo</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REDZONE</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#09090c;--panel:#111115;--panel2:#17171d;--line:#27272e;--red:#e10e2d;--red2:#a9001d;--muted:#a3a3ad;--white:#f5f5f7}
+body{margin:0;background:var(--bg);color:var(--white);font:14px Inter,system-ui,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.sidebar{position:fixed;inset:0 auto 0 0;width:228px;background:#0b0b0e;border-right:1px solid #222228;padding:20px 13px;z-index:5;display:flex;flex-direction:column}
+.brand{height:56px;display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.7px;padding:0 12px 20px}
+.brand span:not(.crown){color:#ff3550}
+.crown{font-size:36px;color:#ed1837}
+.sidebar nav{display:grid;gap:5px;margin-top:18px}
+.nav{height:46px;background:transparent;text-align:left;border-radius:9px;color:#b9b9c2;padding:0 14px;display:flex;align-items:center;gap:17px;font-size:15px}
+.nav span{width:20px;font-size:20px;text-align:center}
+.nav.active,.nav:hover{background:linear-gradient(90deg,#c90b29,#7e071c);color:white}
+.nav-sep{height:1px;background:#24242a;margin:16px 3px}
+.community{margin-top:auto;border:1px solid #51202b;border-radius:12px;background:radial-gradient(ellipse at top,#3c0c18,#100d11 70%);padding:16px 12px;text-align:center;display:grid;gap:9px}
+.big-crown{font-size:48px;color:#ed1837}
+.community small{font-size:9px;color:#aaa;letter-spacing:1px}
+.red-button{background:linear-gradient(110deg,#f0183b,#bd0625);border-radius:9px;padding:12px 17px;font-weight:750;color:white;box-shadow:0 5px 18px #a0002633}
+.red-button:hover{filter:brightness(1.13)}
+.community .red-button{padding:10px}
+.topbar{height:82px;position:fixed;top:0;left:228px;right:0;background:#0c0c10;border-bottom:1px solid #222228;z-index:4;display:flex;align-items:center;padding:0 28px;gap:13px}
+.balance{height:48px;border:1px solid #303038;background:#101014;border-radius:10px;padding:0 15px;display:flex;align-items:center;gap:10px;min-width:190px}
+.coin{width:24px;height:24px;border-radius:50%;background:#c80c2a;display:grid;place-items:center;font-weight:900}
+.balance span:last-of-type{font-size:10px;color:#aaa}
+.chevron{margin-left:auto}
+.wallet{height:46px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:13px}
+.gift{font-size:25px}
+.divider{height:30px;width:1px;background:#444}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#67323f,#20232e);border:1px solid #555;font-weight:800}
+.main{margin:82px 0 0 228px;padding:0 16px 18px;display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:14px}
+.content{min-width:0;padding-bottom:58px}
+.hero{height:270px;border:1px solid #29232a;border-radius:13px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 75% 55%,#6b071c 0,#240711 32%,#0d0d12 72%);display:flex;align-items:center;padding:35px 45px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08080bee 0%,transparent 75%);pointer-events:none}
+.hero-copy{position:relative;z-index:2}
+.hero-title{font-size:49px;line-height:.95;font-weight:950;font-style:italic;letter-spacing:-2px}
+.hero-title span{color:#f01b3e}
+.hero-copy p{color:#b6aeb4;font-size:18px;margin:12px 0 18px}
+.hero-art{position:absolute;right:7%;top:15px;width:43%;height:230px;display:grid;place-items:center}
+.die{position:absolute;color:#ff3551;text-shadow:0 0 28px #f00;font-size:150px;transform:rotate(-18deg)}
+.die-two{font-size:88px;left:8%;top:60px;color:#ff8795}
+.lightning{position:absolute;inset:0;background:repeating-linear-gradient(130deg,transparent 0 42px,#e20c2a22 44px,#ff173b 45px,#e20c2a22 47px,transparent 49px 90px);filter:blur(8px);opacity:.5}
+.dots{position:absolute;bottom:15px;left:50%;display:flex;gap:8px;z-index:2}
+.dots i{width:17px;height:7px;border-radius:10px;background:#45434a}
+.dots i:first-child{background:#e20c2f}
+.game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:13px}
+.game-card{height:205px;text-align:left;position:relative;overflow:hidden;border:1px solid #303039;border-radius:12px;background:linear-gradient(145deg,#241017,#101014 65%);padding:0 16px 14px}
+.game-card .art{height:135px;display:grid;place-items:center;font-size:82px;text-shadow:0 0 22px #ed123a;filter:drop-shadow(0 10px 12px #000)}
+.game-card b{display:block;font-size:17px}
+.game-card small{display:block;color:#aaa;margin-top:3px}
+.arrow{position:absolute;right:12px;bottom:13px;border-radius:50%;background:#353039;width:34px;height:34px;display:grid;place-items:center;font-size:20px}
+.mines .art{color:#ff1c48}
+.dice .art{color:#ddd}
+.roulette .art{color:#e3193c}
+.lower-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:13px;margin-top:14px}
+.panel{background:var(--panel);border:1px solid #292930;border-radius:12px}
+.popular,.wins{padding:15px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.panel-head h3{margin:0;font-size:16px}
+.crown-small{color:#e91b3a;font-size:23px;margin-right:8px}
+.text-btn{background:transparent;color:#aaa;padding:6px 10px;border-radius:6px}
+.text-btn:hover{background:#1b1b22}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini-grid button{background:#19191f;border:1px solid #2b2b33;border-radius:9px;padding:8px 5px 10px;display:grid;gap:5px}
+.mini-art{height:72px;display:grid;place-items:center;font-size:43px;background:linear-gradient(135deg,#3b0b19,#17171d);border-radius:6px}
+.mini-grid b{font-size:12px}
+.win-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #25252b}
+.win-row:last-child{border:0}
+.win-row div{display:grid;gap:3px;min-width:0}
+.win-row small{color:#92929c;font-size:10px}
+.win-row strong{margin-left:auto;color:#8ee35e;font-size:13px;white-space:nowrap}
+.avatar.small{width:31px;height:31px;flex-shrink:0}
+.pink{background:linear-gradient(135deg,#a3295a,#32202e)}
+.blue{background:linear-gradient(135deg,#285d9c,#242a3a)}
+.gray{background:linear-gradient(135deg,#777,#24242b)}
+.orange{background:linear-gradient(135deg,#a65a25,#34251e)}
+.green{background:linear-gradient(135deg,#286e4a,#1c2924)}
+.rightcol{padding-top:12px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.activity{padding:15px;display:flex;flex-direction:column;max-height:520px}
+.activity .act-list{display:flex;flex-direction:column;gap:2px;overflow-y:auto;padding-right:4px}
+.activity .win-row{margin:0}
+.reward{padding:20px;display:flex;gap:15px;align-items:center;background:radial-gradient(ellipse at left,#3b0916,#111115 70%)}
+.bolt{font-size:58px;color:#f0183b;text-shadow:0 0 22px #e10e2d}
+.reward p{color:#aaa;font-size:12px;line-height:1.5}
+.reward .red-button{padding:9px 12px;font-size:11px}
+.footer{position:fixed;bottom:0;left:228px;right:0;height:54px;background:#101014ee;border-top:1px solid #28282f;display:flex;align-items:center;gap:32px;padding:0 25px;z-index:3}
+.footer button{background:transparent;color:#aaa}
+.online{margin-left:auto;color:#aaa;font-size:12px}
+.online i{display:inline-block;width:9px;height:9px;background:#49df55;border-radius:50%;margin-right:7px}
+.hidden{display:none!important}
+.page-panel{grid-column:1/-1;padding:20px;margin-top:14px}
+.play-area{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+.play-visual{min-height:220px;border-radius:12px;background:radial-gradient(circle,#4b0a1a,#141116 65%);display:grid;place-items:center;font-size:90px}
+.play-controls{display:grid;gap:14px}
+.play-controls label{display:grid;gap:8px;color:#bbb}
+.play-controls input{background:#202026;border:1px solid #383840;border-radius:8px;padding:12px;color:white}
+.play-controls p{color:#aaa;min-height:36px}
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#26262e;border:1px solid #444;border-radius:9px;padding:12px 18px;display:none;z-index:10}
+.mobile-brand{display:none}
+@media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr) 260px}.hero-title{font-size:40px}.game-card{height:180px}.game-card .art{height:112px;font-size:68px}.lower-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.sidebar{width:65px;padding:12px 7px}.brand{padding:0;justify-content:center}.brand b,.sidebar .nav:not(.active){font-size:0}.brand .crown{font-size:30px}.sidebar nav{margin-top:15px}.nav{justify-content:center;padding:0;gap:0}.nav span{font-size:20px}.sidebar>.nav{font-size:0}.community{display:none}.topbar{left:65px;padding:0 10px;height:68px}.balance{min-width:0;padding:0 9px;gap:6px;height:42px;font-size:12px}.wallet{height:42px;padding:0 11px}.wallet span{display:none}.top-right{gap:7px;font-size:12px}.top-right .gift,.top-right .divider{display:none}.main{margin:68px 0 0 65px;padding:0 9px 70px;display:block}.rightcol{padding-top:12px}.hero{height:205px;padding:22px}.hero-title{font-size:33px}.hero-copy p{font-size:13px}.hero-art{right:0;width:45%;opacity:.65}.die{font-size:100px}.die-two{font-size:60px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card{height:155px;padding:0 10px 10px}.game-card .art{height:90px;font-size:55px}.game-card b{font-size:14px}.game-card small{font-size:10px}.lower-grid{display:block}.popular{padding:10px}.mini-grid{gap:5px}.mini-art{height:52px;font-size:30px}.mini-grid b{font-size:10px}.wins{display:none}.reward{display:none}.footer{left:65px;height:48px;padding:0 8px;gap:12px;justify-content:space-around}.footer button{font-size:10px}.online{display:none}.play-area{grid-template-columns:1fr}.page-panel{margin-top:12px}.page-panel h2{font-size:20px}}
+</style>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand"><span class="crown">♛</span><b>RED<span>ZONE</span></b></div>
-    <nav id="nav">
-      <button class="nav active" data-page="Casino"><span>⚄</span>Casino</button>
-      <button class="nav" data-page="Crash"><span>🚀</span>Crash</button>
-      <button class="nav" data-page="Mines"><span>◆</span>Mines</button>
-      <button class="nav" data-page="Dice"><span>⚄</span>Dice</button>
-      <button class="nav" data-page="Roulette"><span>◎</span>Roulette</button>
-      <button class="nav" data-page="Cases"><span>▣</span>Cases</button>
-      <button class="nav" data-page="Slots"><span>777</span>Slots</button>
-      <button class="nav" data-page="Coinflip"><span>⇄</span>Coinflip</button>
-    </nav>
-    <div class="nav-sep"></div>
-    <button class="nav" data-page="Rewards"><span>🎁</span>Rewards</button>
-    <button class="nav" data-page="Affiliates"><span>♧</span>Affiliates</button>
-    <button class="nav" data-page="Leaderboard"><span>🏆</span>Leaderboard</button>
-    <div class="community">
-      <div class="big-crown">♛</div><b>Rejoins la communauté</b>
-      <small>REDZONE — MODE DÉMO</small>
-      <button class="red-button" id="communityBtn">Communauté</button>
+<aside class="sidebar">
+  <div class="brand"><span class="crown">♛</span><b>RED<span>ZONE</span></b></div>
+  <nav id="nav">
+    <button class="nav active" data-page="Casino"><span>⚄</span>Casino</button>
+    <button class="nav" data-page="Crash"><span>🚀</span>Crash</button>
+    <button class="nav" data-page="Mines"><span>◆</span>Mines</button>
+    <button class="nav" data-page="Dice"><span>⚄</span>Dice</button>
+    <button class="nav" data-page="Roulette"><span>◎</span>Roulette</button>
+    <button class="nav" data-page="Cases"><span>▣</span>Cases</button>
+    <button class="nav" data-page="Slots"><span>777</span>Slots</button>
+    <button class="nav" data-page="Coinflip"><span>⇄</span>Coinflip</button>
+  </nav>
+  <div class="nav-sep"></div>
+  <button class="nav" data-page="Rewards"><span>🎁</span>Rewards</button>
+  <button class="nav" data-page="Affiliates"><span>♧</span>Affiliates</button>
+  <button class="nav" data-page="Leaderboard"><span>🏆</span>Leaderboard</button>
+  <div class="community">
+    <div class="big-crown">♛</div><b>Rejoins la communauté</b>
+    <small>REDZONE</small>
+    <button class="red-button" id="communityBtn">Communauté</button>
+  </div>
+</aside>
+
+<header class="topbar">
+  <div class="mobile-brand">♛ REDZONE</div>
+  <div class="balance"><span class="coin">R</span><strong id="balance">10 000.00</strong><span>CR</span><span class="chevron">⌄</span></div>
+  <button class="red-button wallet" id="walletBtn">↻ <span>Rafraîchir</span></button>
+  <div class="top-right"><span class="gift">♔</span><span class="divider"></span><div class="avatar">K</div><b>Invité</b><span>⌄</span></div>
+</header>
+
+<main class="main">
+  <section class="content">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="hero-title"><span>RED</span>ZONE<br>CASINO</div>
+        <p>Choisis ton jeu, mise, tourne.</p>
+        <button class="red-button" data-page="Crash">▶ Commencer</button>
+      </div>
+      <div class="hero-art"><div class="lightning"></div><div class="die die-one">⚄</div><div class="die die-two">⚄</div></div>
+      <div class="dots"><i></i><i></i><i></i></div>
     </div>
+
+    <div class="game-grid">
+      <button class="game-card crash" data-page="Crash"><div class="art">🚀</div><b>CRASH</b><small>Multiplicateur</small><span class="arrow">→</span></button>
+      <button class="game-card mines" data-page="Mines"><div class="art">◆</div><b>MINES</b><small>Cases bonus</small><span class="arrow">→</span></button>
+      <button class="game-card dice" data-page="Dice"><div class="art">⚄</div><b>DICE</b><small>Dé virtuel</small><span class="arrow">→</span></button>
+      <button class="game-card roulette" data-page="Roulette"><div class="art">◎</div><b>ROULETTE</b><small>La roue</small><span class="arrow">→</span></button>
+    </div>
+
+    <div class="lower-grid">
+      <section class="panel popular">
+        <div class="panel-head"><h3><span class="crown-small">♛</span> Jeux populaires</h3><button class="text-btn" data-page="Casino">Voir tout →</button></div>
+        <div class="mini-grid">
+          <button data-page="Slots"><span class="mini-art">🎰</span><b>SLOTS</b></button>
+          <button data-page="Cases"><span class="mini-art">🎁</span><b>CASES</b></button>
+          <button data-page="Coinflip"><span class="mini-art">🪙</span><b>COINFLIP</b></button>
+          <button data-page="Mines"><span class="mini-art">💎</span><b>MINES</b></button>
+        </div>
+      </section>
+      <section class="panel wins">
+        <div class="panel-head"><h3>🏆 Gains récents</h3></div>
+        <div class="win-row"><span class="avatar small">A</span><div><b>Alex_92</b><small>Crash · x2.3</small></div><strong>+120 CR</strong></div>
+        <div class="win-row"><span class="avatar small pink">M</span><div><b>Mael_77</b><small>Mines · 5 gemmes</small></div><strong>+75 CR</strong></div>
+        <div class="win-row"><span class="avatar small gray">F</span><div><b>Fryze_44</b><small>Dice · over 50</small></div><strong>+40 CR</strong></div>
+      </section>
+    </div>
+
+    <section class="page-panel panel hidden" id="gamePanel">
+      <div class="panel-head"><h2 id="gameTitle">Crash</h2></div>
+      <p id="gameDescription">Crash — multiplicateur jusqu’au bust.</p>
+      <div class="play-area">
+        <div class="play-visual" id="playVisual">🚀</div>
+        <div class="play-controls">
+          <label>Mise <input id="bet" type="number" min="1" max="1000" value="100"></label>
+          <button class="red-button" id="playBtn">Jouer</button>
+          <p id="result">Choisis une mise et lance.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <aside class="rightcol">
+    <section class="panel activity">
+      <div class="panel-head">
+        <h3>⚡ Activité en direct</h3>
+        <button class="text-btn" id="refreshAct">↻</button>
+      </div>
+      <div class="act-list" id="actList"></div>
+    </section>
+    <section class="reward panel">
+      <div class="bolt">ϟ</div>
+      <div>
+        <b>Top gains</b>
+        <p>Voir les derniers coups gagnants.</p>
+        <button class="red-button" id="topGainsBtn">Voir →</button>
+      </div>
+    </section>
   </aside>
 
-  <header class="topbar">
-    <div class="mobile-brand">♛ REDZONE</div>
-    <div class="balance"><span class="coin">R</span><strong id="balance">10 000.00</strong><span>CR</span><span class="chevron">⌄</span></div>
-    <button class="red-button wallet" id="walletBtn">▣ <span>Portefeuille</span></button>
-    <div class="top-right"><span class="gift">♔</span><span class="divider"></span><div class="avatar">K</div><b>Invité</b><span>⌄</span></div>
-  </header>
+  <footer class="footer">
+    <button data-page="Leaderboard">▥ Classement</button>
+    <button data-page="History">◴ Historique</button>
+    <button data-page="Settings">⚙ Paramètres</button>
+    <button data-page="Help">ⓘ Aide</button>
+    <span class="online"><i></i> En ligne</span>
+  </footer>
+</main>
+<div class="toast" id="toast"></div>
 
-  <main class="main">
-    <section class="content">
-      <div class="hero">
-        <div class="hero-copy">
-          <div class="hero-title"><span>RED</span>ZONE<br>CASINO</div>
-          <p>Jouez. Découvrez. Amusez-vous.</p>
-          <button class="red-button" data-page="Crash">▶ Commencer à jouer</button>
-        </div>
-        <div class="hero-art"><div class="lightning"></div><div class="die die-one">⚄</div><div class="die die-two">⚄</div></div>
-        <div class="dots"><i></i><i></i><i></i></div>
-      </div>
+<script>
+const balanceEl=document.getElementById('balance');
+let balance=10000;
 
-      <div class="game-grid">
-        <button class="game-card crash" data-page="Crash"><div class="art">🚀</div><b>CRASH</b><small>Découvrez le multiplicateur</small><span class="arrow">→</span></button>
-        <button class="game-card mines" data-page="Mines"><div class="art">◆</div><b>MINES</b><small>Trouvez les cases bonus</small><span class="arrow">→</span></button>
-        <button class="game-card dice" data-page="Dice"><div class="art">⚄</div><b>DICE</b><small>Lancez le dé virtuel</small><span class="arrow">→</span></button>
-        <button class="game-card roulette" data-page="Roulette"><div class="art">◎</div><b>ROULETTE</b><small>Faites tourner la roue</small><span class="arrow">→</span></button>
-      </div>
+const games={
+  Crash:{icon:'🚀',desc:'Crash — multiplicateur jusqu’au bust.',outcomes:['x2.34 — cash out','x1.05 — bust','x4.80 — cash out']},
+  Mines:{icon:'💎',desc:'Mines — cases, 5 gemmes.',outcomes:['3 gemmes — cash out','Boom — mine','5 gemmes — jackpot']},
+  Dice:{icon:'🎲',desc:'Dice — over/under 50.',outcomes:['Roll 62 — win','Roll 18 — win','Roll 49 — lose']},
+  Roulette:{icon:'◎',desc:'Roulette européenne.',outcomes:['17 rouge — win','8 noir — win','0 — lose']},
+  Cases:{icon:'🎁',desc:'Cases — ouvre une caisse.',outcomes:['Item rare','Item commun','Caisse vide']},
+  Slots:{icon:'🎰',desc:'Slots 3 rouleaux.',outcomes:['🍒🍒🍒 — x5','7️⃣7️⃣⭐ — x20','🍋🍋🍇 — lose']},
+  Coinflip:{icon:'🪙',desc:'Pile ou face.',outcomes:['PILE — win','FACE — lose']},
+  Rewards:{icon:'🎁',desc:'Récompenses.',outcomes:['Aucune pour le moment.']},
+  Affiliates:{icon:'♧',desc:'Affiliés.',outcomes:['Bientôt disponible.']},
+  Leaderboard:{icon:'🏆',desc:'Classement.',outcomes:['Voir page classement.']},
+  History:{icon:'◴',desc:'Historique session.',outcomes:['Rien pour l’instant.']},
+  Settings:{icon:'⚙',desc:'Paramètres.',outcomes:['Paramètres.']},
+  Help:{icon:'ⓘ',desc:'Aide.',outcomes:['Écris au support.']}
+};
 
-      <div class="lower-grid">
-        <section class="panel popular">
-          <div class="panel-head"><h3><span class="crown-small">♛</span> Jeux populaires</h3><button class="text-btn" data-page="Casino">Voir tout →</button></div>
-          <div class="mini-grid">
-            <button data-page="Slots"><span class="mini-art">🎰</span><b>SLOTS</b></button>
-            <button data-page="Cases"><span class="mini-art">🎁</span><b>CASES</b></button>
-            <button data-page="Coinflip"><span class="mini-art">🪙</span><b>COINFLIP</b></button>
-            <button data-page="Mines"><span class="mini-art">💎</span><b>MINES</b></button>
-          </div>
-        </section>
-        <section class="panel wins">
-          <div class="panel-head"><h3>🏆 Activité de démo</h3><span class="demo-tag">EXEMPLES</span></div>
-          <div class="win-row"><span class="avatar small">A</span><div><b>Alex_Demo</b><small>Crash · partie de démonstration</small></div><strong>+120 CR</strong></div>
-          <div class="win-row"><span class="avatar small pink">M</span><div><b>Mael_Demo</b><small>Mines · partie de démonstration</small></div><strong>+75 CR</strong></div>
-          <div class="win-row"><span class="avatar small gray">F</span><div><b>Fryze_Demo</b><small>Dice · partie de démonstration</small></div><strong>+40 CR</strong></div>
-        </section>
-      </div>
-      <section class="page-panel panel hidden" id="gamePanel">
-        <div class="panel-head"><h2 id="gameTitle">Crash</h2><span class="demo-tag">CRÉDITS SANS VALEUR RÉELLE</span></div>
-        <p id="gameDescription">Jeu de démonstration. Aucun dépôt ni retrait réel.</p>
-        <div class="play-area">
-          <div class="play-visual" id="playVisual">🚀</div>
-          <div class="play-controls">
-            <label>Mise virtuelle <input id="bet" type="number" min="1" max="1000" value="100"></label>
-            <button class="red-button" id="playBtn">Jouer en démo</button>
-            <p id="result">Choisis une mise et lance une partie.</p>
-          </div>
-        </div>
-      </section>
-    </section>
+let current='Crash';
+function money(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\u202f/g,' ')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 
-    <aside class="rightcol">
-      <section class="chat panel">
-        <div class="chat-tabs"><button class="selected">Chat</button><button>Activité</button></div>
-        <div class="chat-messages" id="messages">
-          <div class="message"><span class="avatar">Z</span><div><b>Zynox</b><p>gg belle partie 🔥</p></div></div>
-          <div class="message"><span class="avatar pink">4</span><div><b>Z4KO</b><p>lets go</p></div></div>
-          <div class="message"><span class="avatar blue">N</span><div><b>NexusFR</b><p>on relance une partie ?</p></div></div>
-          <div class="message"><span class="avatar gray">K</span><div><b>Kaito</b><p>le design est propre</p></div></div>
-          <div class="message"><span class="avatar orange">V</span><div><b>Vortex</b><p>gg !</p></div></div>
-          <div class="message"><span class="avatar green">L</span><div><b>Lukaas</b><p>bien joué 🔥</p></div></div>
-        </div>
-        <form class="chat-input" id="chatForm"><input id="chatText" placeholder="Écrivez un message…" maxlength="160"><button class="red-button">➤</button></form>
-        <small class="chat-note">Chat de démonstration — messages locaux uniquement.</small>
-      </section>
-      <section class="reward panel"><div class="bolt">ϟ</div><div><b>Découvrez les jeux</b><p>Explorez les modes de démonstration et amusez-vous.</p><button class="red-button" data-page="Rewards">En savoir plus →</button></div></section>
-    </aside>
-    <footer class="footer"><button data-page="Leaderboard">▥ Classement</button><button data-page="History">◴ Historique</button><button data-page="Settings">⚙ Paramètres</button><button data-page="Help">ⓘ Aide</button><span class="online"><i></i> Démo hors ligne</span></footer>
-  </main>
-  <div class="toast" id="toast"></div>
-  <script src="app.js"></script>
+function showPage(name){
+  document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  const panel=document.getElementById('gamePanel');
+  const isHome=name==='Casino';
+  panel.classList.toggle('hidden',isHome);
+  document.querySelector('.hero').classList.toggle('hidden',!isHome);
+  document.querySelector('.game-grid').classList.toggle('hidden',!isHome);
+  document.querySelector('.lower-grid').classList.toggle('hidden',!isHome);
+  if(!isHome){
+    current=games[name]?name:'Crash';
+    document.getElementById('gameTitle').textContent=name;
+    document.getElementById('gameDescription').textContent=games[name]?.desc||'Page jeu.';
+    document.getElementById('playVisual').textContent=games[name]?.icon||'♛';
+    document.getElementById('result').textContent='Choisis une mise et lance.';
+    document.getElementById('playBtn').textContent=(['Rewards','Affiliates','Leaderboard','History','Settings','Help'].includes(name))?'Voir':'Jouer';
+  }
+}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page)});
+
+document.getElementById('playBtn').addEventListener('click',()=>{
+  const bet=Math.floor(Number(document.getElementById('bet').value));
+  const result=document.getElementById('result');
+  if(!Number.isFinite(bet)||bet<1||bet>1000){result.textContent='Mise entre 1 et 1 000 CR.';return}
+  if(!['Crash','Mines','Dice','Roulette','Cases','Slots','Coinflip'].includes(current)){result.textContent=games[current]?.outcomes[0]||'—';return}
+  if(bet>balance){result.textContent='Solde insuffisant.';return}
+  balance-=bet;
+  const won=Math.random()>.48;
+  const gain=won?Math.floor(bet*(1.2+Math.random()*1.8)):0;
+  if(won)balance+=bet+gain;
+  balanceEl.textContent=money(balance);
+  const outcomes=games[current].outcomes;
+  result.textContent=won?`${outcomes[Math.floor(Math.random()*outcomes.length)]} +${gain} CR.`:`${outcomes[Math.floor(Math.random()*outcomes.length)]} -${bet} CR.`;
+});
+
+document.getElementById('walletBtn').addEventListener('click',()=>{toast('Solde réinitialisé.');balance=10000;balanceEl.textContent=money(balance)});
+document.getElementById('communityBtn')?.addEventListener('click',()=>toast('Communauté : lien à ajouter.'));
+document.getElementById('topGainsBtn')?.addEventListener('click',()=>toast('Top gains à venir.'));
+
+const actUsers=['Zynox','Z4KO','NexusFR','Kaito','Vortex','Lukaas','Mael','Fryze','Alex','Neo','Sora','Riku'];
+const actGames=['Crash','Mines','Dice','Roulette','Slots','Coinflip','Cases'];
+const actEmojis=['🔥','🚀','💎','⚡','🎯','🍀','💰','🎰'];
+const actColors=['','pink','blue','gray','orange','green'];
+
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function fmtLtc(n){return n.toLocaleString('fr-FR',{maximumFractionDigits:3})}
+
+function makeActivityRow(){
+  const row=document.createElement('div');
+  row.className='win-row';
+  const av=document.createElement('span');
+  av.className='avatar small '+rand(actColors);
+  av.textContent=rand(actUsers)[0];
+  const info=document.createElement('div');
+  const name=document.createElement('b');
+  name.textContent=rand(actUsers);
+  const sub=document.createElement('small');
+  sub.textContent=`${rand(actGames)} · ${rand(actEmojis)} ${rand(['x1.5','x2.3','x4.1','x8.7','x12'])}`;
+  info.append(name,sub);
+  const amt=document.createElement('strong');
+  amt.textContent=`+${fmtLtc(Math.floor(Math.random()*12000)+200)} LTC`;
+  row.append(av,info,amt);
+  return row;
+}
+
+function renderActivity(count=6){
+  const box=document.getElementById('actList');
+  if(!box)return;
+  box.innerHTML='';
+  for(let i=0;i<count;i++) box.append(makeActivityRow());
+}
+
+renderActivity(8);
+document.getElementById('refreshAct')?.addEventListener('click',()=>{renderActivity(8);toast('Activité mise à jour.')});
+
+setInterval(()=>{
+  const box=document.getElementById('actList');
+  if(!box)return;
+  box.prepend(makeActivityRow());
+  while(box.children.length>12) box.removeChild(box.lastChild);
+},6000);
+</script>
 </body>
 </html>
